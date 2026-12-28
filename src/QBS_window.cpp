@@ -11,6 +11,7 @@
 #include "zc_fltk.h"
 #include "zc_input_hierch.h"
 #include "zc_settings.h"
+#include "zc_utils.h"
 
 #include <iostream>
 
@@ -38,6 +39,9 @@ QBS_window::QBS_window(int W, int H, const char* L, const char* filename) :
 	// If filename has not been supplied in command-line, get it from settings
 	if (qbs_filename_.length() == 0) {
 		top_settings.get<std::string>("Filename", qbs_filename_, "");
+	}
+	if (csv_directory_ == ".") {
+		csv_directory_ = zc::directory(qbs_filename_);
 	}
 	data_ = new QBS_data;
 	// 
