@@ -9,6 +9,7 @@ class QBS_charth;
 class QBS_data;
 class QBS_window;
 class QBS_pred_table;
+class Fl_Box;
 class Fl_Button;
 class Fl_Input;
 class Fl_Int_Input;
@@ -58,6 +59,8 @@ protected:
     Fl_Int_Input* ip_keep_;
     Fl_Int_Input* ip_sases_;
     Fl_Light_Button* bn_keep_;
+    Fl_Group* gp_prediction_;
+    Fl_Box* bx_has_sases_;
 
     // References
     QBS_window* win_;

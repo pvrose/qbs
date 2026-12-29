@@ -12,6 +12,7 @@
 
 #include <FL/filename.H>
 #include <FL/fl_ask.H>
+#include <FL/Fl_Box.H>
 #include <FL/Fl_Button.H>
 #include <FL/Fl_Int_Input.H>
 #include <FL/Fl_Light_Button.H>
@@ -70,10 +71,21 @@ void QBS_call::create_form() {
 	ch_history_->data(data_);
 
 	cx += ch_history_->w() + GAP;
-	cy -= 30;
+	cy -= (30 + GAP + HBUTTON);
+	gp_prediction_ = new Fl_Group(cx, cy, 100, 100);
+
+	bx_has_sases_ = new Fl_Box(cx, cy, 100, HBUTTON, "Has SASEs");
+	bx_has_sases_->tooltip("Indicates if there are SASEs for this callsign");
+
+	cy += bx_has_sases_->h() + GAP;
 	tb_prediction_ = new QBS_pred_table(cx, cy, 120, 130, "Prediction:");
 	tb_prediction_->align(FL_ALIGN_LEFT | FL_ALIGN_TOP);
 	tb_prediction_->tooltip("Displays the total predicted collected numbers");
+
+	cy += tb_prediction_->h() + GAP;
+	gp_prediction_->resizable(nullptr);
+	gp_prediction_->size(100, cy - gp_prediction_->y());
+	gp_prediction_->end();
 
 	maxx = std::max(maxx, ch_history_->x() + ch_history_->w());
 
@@ -210,14 +222,21 @@ void QBS_call::enable_widgets() {
 		gp_add_item_->show();
 		gp_process_->hide();
 		bn_done_->deactivate();
-		tb_prediction_->hide();
+		gp_prediction_->hide();
 		break;
 	case process_mode_t::SORTING:
 		ip_add_qty_->value(std::to_string(add_qty_).c_str());
 		gp_add_item_->show();
 		gp_process_->hide();
 		bn_done_->activate();
-		tb_prediction_->show();
+		gp_prediction_->show();
+		if (data_->get_count(SASE_BOX, call_)) {
+			bx_has_sases_->label("Has SASEs");
+			bx_has_sases_->labelcolor(FL_FOREGROUND_COLOR);
+		} else {
+			bx_has_sases_->label("No SASEs");
+			bx_has_sases_->labelcolor(FL_RED);
+		}
 		break;
 	case process_mode_t::PROCESSING:
 		gp_add_item_->hide();
@@ -240,19 +259,19 @@ void QBS_call::enable_widgets() {
 		ip_sases_->value(std::to_string(sases_qty_).c_str());
 		gp_process_->show();
 		bn_done_->activate();
-		tb_prediction_->hide();
+		gp_prediction_->hide();
 		break;
 	case process_mode_t::CALL_HISTORY:
 		gp_add_item_->hide();
 		gp_process_->hide();
 		bn_done_->deactivate();
-		tb_prediction_->hide();
+		gp_prediction_->hide();
 		break;
 	default:
 		gp_add_item_->hide();
 		gp_process_->hide();
 		bn_done_->deactivate();
-		tb_prediction_->hide();
+		gp_prediction_->hide();
 		break;
 	}
 	// Update the holdoing table
