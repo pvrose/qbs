@@ -103,7 +103,9 @@ int QBS_data::receive_cards(
 			if (value > 0) {
 				(*boxes_[box_num]).recycle_info->count_received += 1;
 			}
-			// Mode does not change
+			// get prediction category for the call
+			prediction_category_t category = get_prediction_category(call);
+			prediction_.counts[category] += value;
 		}
 		log_action(CARDS, box_num, date, call, value, 0);
 		return value;
@@ -133,6 +135,7 @@ int QBS_data::new_batch(
 		int num = (int)boxes_.size();
 		boxes_.push_back(box);
 		log_action(BATCH, box_num, date, batch, 0, 0);
+		prediction_.clear();
 		// window_->update_actions();
 		// Next action is to sort
 		mode_ = SORTING;
@@ -1136,4 +1139,27 @@ box_data* QBS_data::get_box(int box_num) {
 	else {
 		return nullptr;
 	}
+}
+
+prediction_category_t QBS_data::get_prediction_category(const std::string& call) {
+	// Look backwards in the boxes to determine the prediction category for the call
+	bool seen_call = false;
+	for (int box = (int)boxes_.size() - 1; box >= 0; box--) {
+		box_data* b = boxes_[box];
+		count_data* c = b->sent;
+		count_data* rcvd = b->received;
+		if (rcvd && rcvd->find(call) != rcvd->end()) {
+			seen_call = true;
+		}
+		int sent_count = 0;
+		if (c && c->find(call) != c->end()) {
+			sent_count = c->at(call);
+		}
+		if (sent_count > 0 && box >= (int)boxes_.size() - 2) return COLLECTED_LAST_TIME;
+		if (sent_count > 0 && box >= (int)boxes_.size() - 5) return COLLECTED_RECENTLY;
+		if (sent_count > 0) return COLLECTED_LONG_AGO;
+	}
+	if (seen_call) 
+	    return NEVER_COLLECTED;
+	return NO_INFO;
 }

@@ -62,6 +62,7 @@ set(CPPFILES
     ${QBS_SOURCE_DIR}/src/QBS_import.cpp
     ${QBS_SOURCE_DIR}/src/QBS_main.cpp
     ${QBS_SOURCE_DIR}/src/QBS_notes.cpp
+    ${QBS_SOURCE_DIR}/src/QBS_pred_table.cpp
     ${QBS_SOURCE_DIR}/src/QBS_reporter.cpp
     ${QBS_SOURCE_DIR}/src/QBS_top20.cpp
     ${QBS_SOURCE_DIR}/src/QBS_window.cpp

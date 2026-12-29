@@ -1,6 +1,7 @@
 #include "QBS_call.h"
 #include "QBS_card_table.h"
 #include "QBS_data.h"
+#include "QBS_pred_table.h"
 #include "QBS_window.h"
 #include "QBS_charth.h"
 
@@ -68,7 +69,13 @@ void QBS_call::create_form() {
 	ch_history_->tooltip("Displays the recent history of cards for this callsign");
 	ch_history_->data(data_);
 
-	maxx = std::max(maxx, cx + ch_history_->w());
+	cx += ch_history_->w() + GAP;
+	cy -= 30;
+	tb_prediction_ = new QBS_pred_table(cx, cy, 120, 130, "Prediction:");
+	tb_prediction_->align(FL_ALIGN_LEFT | FL_ALIGN_TOP);
+	tb_prediction_->tooltip("Displays the total predicted collected numbers");
+
+	maxx = std::max(maxx, ch_history_->x() + ch_history_->w());
 
 	int gw = 0;
 	int gh = 0;
@@ -203,12 +210,14 @@ void QBS_call::enable_widgets() {
 		gp_add_item_->show();
 		gp_process_->hide();
 		bn_done_->deactivate();
+		tb_prediction_->hide();
 		break;
 	case process_mode_t::SORTING:
 		ip_add_qty_->value(std::to_string(add_qty_).c_str());
 		gp_add_item_->show();
 		gp_process_->hide();
 		bn_done_->activate();
+		tb_prediction_->show();
 		break;
 	case process_mode_t::PROCESSING:
 		gp_add_item_->hide();
@@ -231,16 +240,19 @@ void QBS_call::enable_widgets() {
 		ip_sases_->value(std::to_string(sases_qty_).c_str());
 		gp_process_->show();
 		bn_done_->activate();
+		tb_prediction_->hide();
 		break;
 	case process_mode_t::CALL_HISTORY:
 		gp_add_item_->hide();
 		gp_process_->hide();
 		bn_done_->deactivate();
+		tb_prediction_->hide();
 		break;
 	default:
 		gp_add_item_->hide();
 		gp_process_->hide();
 		bn_done_->deactivate();
+		tb_prediction_->hide();
 		break;
 	}
 	// Update the holdoing table
@@ -249,6 +261,8 @@ void QBS_call::enable_widgets() {
 	// Update the history chart
 	ch_history_->update(call_);
 	ch_history_->show();
+	tb_prediction_->call(call_);
+	tb_prediction_->redraw();
 }
 
 // Execute the action

@@ -80,6 +80,28 @@ struct note_data {
 	std::string value;                // Value of note
 };
 
+enum prediction_category_t {
+	COLLECTED_LAST_TIME,      // Cards collected last time
+	COLLECTED_RECENTLY,       // Cards collected recently (within 4 boxes)
+	COLLECTED_LONG_AGO,       // Cards collected long ago (more than 4 boxes ago)
+	NEVER_COLLECTED,           // Cards never collected
+	NO_INFO                    // No information available for cards
+};
+
+struct prediction_data {
+	std::map<prediction_category_t, int> counts;  // Number of cards for each prediction category
+	int total() const {
+		int sum = 0;
+		for (const auto& kv : counts) {
+			sum += kv.second;
+		}
+		return sum;
+	}
+	void clear() {
+		counts.clear();
+	}
+};
+
 typedef std::vector<note_data> notes;
 typedef std::map<std::string, notes> call_info;
 
@@ -127,6 +149,8 @@ protected:
 	count_data all_boxes_;
 	// Raw data
 	std::vector<action_data*> actions_;
+	// Prediction data
+	prediction_data prediction_;
 
 	// Processing mode
 	process_mode_t mode_;
@@ -185,6 +209,11 @@ public:
 	//action_t get_action();
 	// Get ham_info
 	notes* get_notes(std::string callsign);
+
+	// Get prediction data
+	prediction_data& prediction() {
+		return prediction_;
+	}
 
 	// Load QBS file
 	bool read_qbs(std::string& filename);
@@ -302,6 +331,10 @@ public:
 	// Trace boxes
 	void trace_boxes(std::ostream& os);
 
+	// Get prediction category for a call
+	prediction_category_t get_prediction_category(const std::string& call);
+
+
 protected:
 	// Prepare disposal report
 	void evaluate_top20(
@@ -312,5 +345,4 @@ protected:
 	void box_summary(int box, std::ostream& os);
 	// Print SASE summary
 	void sase_summary(std::ostream& os);
-
 };
