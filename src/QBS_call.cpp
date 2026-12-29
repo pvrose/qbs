@@ -1,7 +1,7 @@
 #include "QBS_call.h"
 #include "QBS_card_table.h"
 #include "QBS_data.h"
-#include "QBS_pred_table.h"
+#include "QBS_pred_pie.h"
 #include "QBS_window.h"
 #include "QBS_charth.h"
 
@@ -71,18 +71,17 @@ void QBS_call::create_form() {
 	ch_history_->data(data_);
 
 	cx += ch_history_->w() + GAP;
-	cy -= (30 + GAP + HBUTTON);
 	gp_prediction_ = new Fl_Group(cx, cy, 100, 100);
 
 	bx_has_sases_ = new Fl_Box(cx, cy, 100, HBUTTON, "Has SASEs");
 	bx_has_sases_->tooltip("Indicates if there are SASEs for this callsign");
 
 	cy += bx_has_sases_->h() + GAP;
-	tb_prediction_ = new QBS_pred_table(cx, cy, 120, 130, "Prediction:");
-	tb_prediction_->align(FL_ALIGN_LEFT | FL_ALIGN_TOP);
-	tb_prediction_->tooltip("Displays the total predicted collected numbers");
+	pie_prediction_ = new QBS_pred_pie(cx, cy, 100, 50, "Prediction:");
+	pie_prediction_->align(FL_ALIGN_LEFT | FL_ALIGN_TOP);
+	pie_prediction_->tooltip("Displays the total predicted collected numbers");
 
-	cy += tb_prediction_->h() + GAP;
+	cy += pie_prediction_->h() + GAP;
 	gp_prediction_->resizable(nullptr);
 	gp_prediction_->size(100, cy - gp_prediction_->y());
 	gp_prediction_->end();
@@ -280,8 +279,9 @@ void QBS_call::enable_widgets() {
 	// Update the history chart
 	ch_history_->update(call_);
 	ch_history_->show();
-	tb_prediction_->call(call_);
-	tb_prediction_->redraw();
+	
+	pie_prediction_->set_predictions(data_->prediction(), data_->get_prediction_category(call_));
+	pie_prediction_->redraw();
 }
 
 // Execute the action

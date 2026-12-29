@@ -8,7 +8,7 @@ class QBS_card_table;
 class QBS_charth;
 class QBS_data;
 class QBS_window;
-class QBS_pred_table;
+class QBS_pred_pie;
 class Fl_Box;
 class Fl_Button;
 class Fl_Input;
@@ -45,7 +45,7 @@ protected:
     Fl_Input* ip_call_;
     QBS_card_table* tb_holding_;
     QBS_charth* ch_history_;
-    QBS_pred_table* tb_prediction_;
+    QBS_pred_pie* pie_prediction_;
     Fl_Button* bn_back_;
     Fl_Button* bn_execute_;
     Fl_Button* bn_done_;
