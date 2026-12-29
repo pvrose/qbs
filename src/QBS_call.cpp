@@ -166,7 +166,7 @@ void QBS_call::create_form() {
 
 	cx += WBUTTON;
 
-	bn_execute_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "Execute");
+	bn_execute_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "E&xecute");
 	bn_execute_->callback(cb_execute, nullptr);
 	bn_execute_->tooltip("Execute the current action");
 
