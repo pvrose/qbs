@@ -5,7 +5,7 @@
 
 #include <ostream>
 
-#include "FL/Fl_Table.h"
+#include "FL/Fl_Table.H"
 
 class QBS_data;
 class QBS_window;
