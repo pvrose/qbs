@@ -258,7 +258,7 @@ void QBS_call::enable_widgets() {
 		ip_sases_->value(std::to_string(sases_qty_).c_str());
 		gp_process_->show();
 		bn_done_->activate();
-		gp_prediction_->hide();
+		gp_prediction_->show();
 		break;
 	case process_mode_t::CALL_HISTORY:
 		gp_add_item_->hide();
