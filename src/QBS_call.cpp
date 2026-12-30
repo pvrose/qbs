@@ -303,6 +303,7 @@ void QBS_call::cb_execute(Fl_Widget* w, void* v) {
 	default:
 		break;
 	}
+	that->ip_call_->take_focus();
 }
 
 void QBS_call::cb_done(Fl_Widget* w, void* v) {
