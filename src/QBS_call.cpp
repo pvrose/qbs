@@ -459,3 +459,24 @@ void QBS_call::execute_process() {
 	win_->update_actions();
 }
 
+// Handle tab key presses to move focus between input widgets
+int QBS_call::handle(int event) {
+    if (event == FL_KEYDOWN && Fl::event_key() == FL_Tab) {
+        Fl_Widget* focus = Fl::focus();
+		if (focus == ip_call_) {
+			// Entered call now tab to the next relevant input based on mode
+			// Everything else - use default tab behavior
+			switch(data_->mode()) {
+				case process_mode_t::SORTING:
+				     ip_add_qty_->take_focus();
+				     return 1;
+				     break;
+			    case process_mode_t::PROCESSING:
+				     ip_stuff_->take_focus();
+				     return 1;
+				     break;
+			}
+		}	
+    }
+    return Fl_Group::handle(event);
+}

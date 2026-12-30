@@ -32,6 +32,9 @@ public:
     static void cb_back(Fl_Widget* w, void* v);
 	static void cb_qrz(Fl_Widget* w, void* v);
 
+    // Overload handle to intercept tab key presses
+    int handle(int event) override;
+
 protected:
     // Process specific executes
     void execute_log_card();
