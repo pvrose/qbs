@@ -70,7 +70,7 @@ void QBS_call::create_form() {
 	ch_history_->tooltip("Displays the recent history of cards for this callsign");
 	ch_history_->data(data_);
 
-	cx += ch_history_->w() + GAP;
+	cx += ch_history_->w() + GAP + GAP;
 	gp_prediction_ = new Fl_Group(cx, cy, 100, 100);
 
 	bx_has_sases_ = new Fl_Box(cx, cy, 100, HBUTTON, "Has SASEs");
@@ -78,7 +78,7 @@ void QBS_call::create_form() {
 
 	cy += bx_has_sases_->h() + GAP;
 	pie_prediction_ = new QBS_pred_pie(cx, cy, 100, 50, "Prediction:");
-	pie_prediction_->align(FL_ALIGN_LEFT | FL_ALIGN_TOP);
+	pie_prediction_->align(FL_ALIGN_BOTTOM | FL_ALIGN_CENTER);
 	pie_prediction_->tooltip("Displays the total predicted collected numbers");
 
 	cy += pie_prediction_->h() + GAP;
