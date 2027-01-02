@@ -127,7 +127,7 @@ void QBS_call::create_form() {
 	maxx = cx + WBUTTON;
 	cy += HBUTTON + GAP;
 
-	bn_keep_ = new Fl_Light_Button(cx - WBUTTON, cy, WBUTTON, HBUTTON, "Keep");
+	bn_keep_ = new Fl_Light_Button(cx - WBUTTON, cy, WBUTTON, HBUTTON, "&Keep");
 	bn_keep_->callback(cb_keep, &do_keep_);
 	bn_keep_->tooltip("Populate for keeping cards");
 	bn_keep_->value(do_keep_);
@@ -160,7 +160,7 @@ void QBS_call::create_form() {
 	cx = x() + w() - GAP - (4 * WBUTTON);
 	cy = y() + h() - GAP - HBUTTON;
 
-	bn_qrz_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "QRZ.com");
+	bn_qrz_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "&QRZ.com");
 	bn_qrz_->callback(cb_qrz, nullptr);
 
 	cx += WBUTTON;
@@ -171,13 +171,13 @@ void QBS_call::create_form() {
 
 	cx += WBUTTON;
 
-	bn_back_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "Back");
+	bn_back_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "&Back");
 	bn_back_->callback(cb_back, nullptr);
 	bn_back_->tooltip("Go back to previous process");
 
 	cx += WBUTTON;
 
-	bn_done_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "Next");
+	bn_done_ = new Fl_Button(cx, cy, WBUTTON, HBUTTON, "&Next");
 	bn_done_->callback(cb_done, nullptr);
 	bn_done_->tooltip("Mark action done, and proceed to next action");
 
